@@ -1,0 +1,2 @@
+Disposable no-publication capture diagnostic QA for PR113725.
+No application code, tests, workflow, or policy changes.
