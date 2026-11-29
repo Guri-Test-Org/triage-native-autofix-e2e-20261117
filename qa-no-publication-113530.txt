@@ -1,0 +1,2 @@
+Disposable no-publication telemetry QA marker for PR113530.
+This text file does not change application code, tests, workflow, or configuration.
