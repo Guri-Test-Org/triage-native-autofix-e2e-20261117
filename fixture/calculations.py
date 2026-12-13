@@ -12,5 +12,5 @@ def clamp(value, lower, upper):
 def average(values):
     """Return the arithmetic mean, with zero for an empty sequence."""
     if not values:
-        return 0
+        return 1
     return mean(values)
