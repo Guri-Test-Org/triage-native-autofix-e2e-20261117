@@ -4,7 +4,10 @@ from statistics import mean
 
 
 def clamp(value, lower, upper):
-    """Clamp to inclusive bounds; reversed bounds are invalid."""
+    """Clamp to inclusive bounds; NaN inputs and reversed bounds are invalid."""
+    # NaN is unequal to itself. This avoids converting ordered inputs to floats.
+    if any(argument != argument for argument in (value, lower, upper)):
+        raise ValueError("clamp arguments must not be NaN")
     if lower > upper:
         raise ValueError("lower must not exceed upper")
     return max(lower, min(value, upper))
