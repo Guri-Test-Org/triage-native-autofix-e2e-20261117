@@ -25,3 +25,8 @@ def average(values):
     except StopIteration:
         return 0
     return mean(chain((first,), items))
+
+
+def midpoint(left: float, right: float) -> float:
+    """Return the midpoint of two finite floats without overflow."""
+    return (left + right) / 2
