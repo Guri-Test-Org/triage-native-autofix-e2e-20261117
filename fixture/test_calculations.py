@@ -1,5 +1,6 @@
 """Deterministic contracts for synthetic public verification code."""
 import unittest
+from decimal import Decimal
 from calculations import average, clamp
 
 
@@ -36,6 +37,12 @@ class CalculationContracts(unittest.TestCase):
 
     def test_clamp_preserves_infinite_limits(self):
         self.assertEqual(clamp(4, float("-inf"), float("inf")), 4)
+
+    def test_clamp_rejects_decimal_nan(self):
+        for nan in (Decimal("NaN"), Decimal("sNaN")):
+            for args in [(nan, 0, 10), (3, nan, 10), (3, 0, nan)]:
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    clamp(*args)
 
     def test_average(self):
         self.assertEqual(average([1, 2, 6]), 3)
