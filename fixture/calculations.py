@@ -1,6 +1,7 @@
 """Synthetic arithmetic functions for the public Auto-fix verification fixture."""
 from decimal import Decimal
 from itertools import chain
+from math import isinf
 from statistics import mean
 
 
@@ -25,3 +26,11 @@ def average(values):
     except StopIteration:
         return 0
     return mean(chain((first,), items))
+
+
+def midpoint(left: float, right: float) -> float:
+    """Return the midpoint of two finite floats without overflow."""
+    total = left + right
+    if isinf(total):
+        return left / 2 + right / 2
+    return total / 2

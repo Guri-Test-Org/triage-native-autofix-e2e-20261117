@@ -1,10 +1,16 @@
 """Deterministic contracts for synthetic public verification code."""
 import unittest
 from decimal import Decimal
-from calculations import average, clamp
+from calculations import average, clamp, midpoint
 
 
 class CalculationContracts(unittest.TestCase):
+    def test_midpoint(self):
+        self.assertEqual(midpoint(2.0, 8.0), 5.0)
+        self.assertEqual(midpoint(1e308, 1e308), 1e308)
+        self.assertEqual(midpoint(-1e308, 1e308), 0.0)
+        self.assertEqual(midpoint(5e-324, 5e-324), 5e-324)
+
     def test_lower_boundary(self):
         self.assertEqual(clamp(-4, 0, 10), 0)
 
