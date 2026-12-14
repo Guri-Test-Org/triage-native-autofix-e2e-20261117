@@ -21,6 +21,12 @@ class CalculationContracts(unittest.TestCase):
     def test_empty_average(self):
         self.assertEqual(average([]), 0)
 
+    def test_empty_iterator_average(self):
+        self.assertEqual(average(iter([])), 0)
+
+    def test_single_pass_average(self):
+        self.assertEqual(average(value for value in [1, 2, 6]), 3)
+
     def test_average(self):
         self.assertEqual(average([1, 2, 6]), 3)
 
