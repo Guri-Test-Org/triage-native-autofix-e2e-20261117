@@ -27,6 +27,16 @@ class CalculationContracts(unittest.TestCase):
     def test_single_pass_average(self):
         self.assertEqual(average(value for value in [1, 2, 6]), 3)
 
+    def test_clamp_rejects_nan(self):
+        nan = float("nan")
+        for args in [(nan, 0, 10), (3, nan, 10), (3, 0, nan)]:
+            with self.subTest(args=args):
+                with self.assertRaises(ValueError):
+                    clamp(*args)
+
+    def test_clamp_preserves_infinite_limits(self):
+        self.assertEqual(clamp(4, float("-inf"), float("inf")), 4)
+
     def test_average(self):
         self.assertEqual(average([1, 2, 6]), 3)
 
