@@ -5,6 +5,21 @@ from calculations import average, clamp, midpoint
 
 
 class CalculationContracts(unittest.TestCase):
+    def test_ceiling_ratio(self):
+        from calculations import ceiling_ratio
+        self.assertEqual(ceiling_ratio(7, 3), 3)
+        self.assertEqual(ceiling_ratio(-7, 3), -2)
+        self.assertEqual(ceiling_ratio(0, 2), 0)
+
+    def test_ceiling_ratio_preserves_large_integer_precision(self):
+        from calculations import ceiling_ratio
+        self.assertEqual(ceiling_ratio(2**53 + 1, 1), 2**53 + 1)
+
+    def test_ceiling_ratio_does_not_overflow(self):
+        from calculations import ceiling_ratio
+        n = 10**400
+        self.assertEqual(ceiling_ratio(3 * n + 1, 3), n + 1)
+
     def test_midpoint(self):
         self.assertEqual(midpoint(2.0, 8.0), 5.0)
         self.assertEqual(midpoint(1e308, 1e308), 1e308)

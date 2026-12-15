@@ -34,3 +34,8 @@ def midpoint(left: float, right: float) -> float:
     if isinf(total):
         return left / 2 + right / 2
     return total / 2
+
+
+def ceiling_ratio(n: int, d: int) -> int:
+    """Round n/d up exactly for arbitrarily large integers and positive d."""
+    return -(-n // d)
