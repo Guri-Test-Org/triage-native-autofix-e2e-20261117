@@ -5,7 +5,8 @@ def whole_units(amount: int, unit: int) -> int:
     """Count whole units, truncating toward zero for signed integer amounts and positive units."""
     if unit <= 0:
         raise ValueError("unit must be positive")
-    return amount // unit
+    magnitude = abs(amount) // unit
+    return -magnitude if amount < 0 else magnitude
 
 
 class WholeUnitTests(unittest.TestCase):
