@@ -5,7 +5,7 @@ def page_count(items: int, page_size: int) -> int:
     # Include a partially filled final page. Counts may exceed float precision.
     if items < 0 or page_size <= 0:
         raise ValueError("Invalid item count or page size")
-    return items // page_size
+    return (items + page_size - 1) // page_size
 
 
 class PageCountTests(unittest.TestCase):
