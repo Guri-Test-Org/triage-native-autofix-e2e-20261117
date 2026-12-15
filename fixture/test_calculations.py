@@ -5,6 +5,12 @@ from calculations import average, clamp, midpoint
 
 
 class CalculationContracts(unittest.TestCase):
+    def test_ceiling_ratio(self):
+        from calculations import ceiling_ratio
+        self.assertEqual(ceiling_ratio(7, 3), 3)
+        self.assertEqual(ceiling_ratio(-7, 3), -2)
+        self.assertEqual(ceiling_ratio(2**60 + 1, 2), 2**59 + 1)
+
     def test_midpoint(self):
         self.assertEqual(midpoint(2.0, 8.0), 5.0)
         self.assertEqual(midpoint(1e308, 1e308), 1e308)
