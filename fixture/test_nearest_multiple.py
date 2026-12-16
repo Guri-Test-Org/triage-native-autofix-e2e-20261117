@@ -5,7 +5,10 @@ def nearest_multiple(units: int, step: int) -> int:
     """Round nonnegative units to the nearest positive-step multiple, ties upward."""
     if units < 0 or step <= 0:
         raise ValueError("Invalid units or step")
-    return units // step * step
+    quotient, remainder = divmod(units, step)
+    if 2 * remainder >= step:
+        quotient += 1
+    return quotient * step
 
 
 class NearestMultipleTests(unittest.TestCase):
