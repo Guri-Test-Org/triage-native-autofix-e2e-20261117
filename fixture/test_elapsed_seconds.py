@@ -5,7 +5,7 @@ def elapsed_seconds(milliseconds: int) -> int:
     """Return complete seconds, dropping any remainder without losing precision."""
     if milliseconds < 0:
         raise ValueError("Duration cannot be negative")
-    return int(milliseconds / 1000)
+    return milliseconds // 1000
 
 
 class ElapsedSecondsTests(unittest.TestCase):
