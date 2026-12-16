@@ -5,7 +5,7 @@ def required_boxes(units, capacity):
     """Return the minimum number of boxes needed, including a partial box."""
     if units < 0 or capacity <= 0:
         raise ValueError("invalid units or capacity")
-    return units // capacity
+    return (units + capacity - 1) // capacity
 
 
 class BoxContract(unittest.TestCase):
