@@ -3,7 +3,7 @@ import unittest
 
 def overlaps(a_start: int, a_stop: int, b_start: int, b_stop: int) -> bool:
     """Whether two half-open intervals share any points."""
-    return max(a_start, b_start) <= min(a_stop, b_stop)
+    return max(a_start, b_start) < min(a_stop, b_stop)
 
 
 class IntervalTests(unittest.TestCase):
