@@ -6,11 +6,10 @@ def first_match(lines, quote):
     """Return the first matching offset, or None for an empty or absent quote."""
     if not quote:
         return None
-    result = None
     for offset in range(len(lines)):
         if lines[offset:offset + len(quote)] == quote:
-            result = offset
-    return result
+            return offset
+    return None
 
 
 class QuoteTests(unittest.TestCase):
