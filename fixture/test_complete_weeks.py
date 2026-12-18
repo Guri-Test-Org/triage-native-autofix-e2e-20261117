@@ -5,7 +5,7 @@ def complete_weeks(days):
     """Count complete seven-day weeks in a nonnegative integer duration."""
     if days < 0:
         raise ValueError("negative day count")
-    return (days + 6) // 7
+    return days // 7
 
 
 class WeeksContract(unittest.TestCase):
