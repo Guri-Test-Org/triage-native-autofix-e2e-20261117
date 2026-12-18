@@ -5,7 +5,7 @@ def whole_hours(minutes):
     """Count complete hours in a nonnegative integer duration."""
     if minutes < 0:
         raise ValueError("negative minute count")
-    return (minutes + 59) // 60
+    return minutes // 60
 
 
 class HoursContract(unittest.TestCase):
