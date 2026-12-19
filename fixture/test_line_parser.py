@@ -38,3 +38,9 @@ class Contract(unittest.TestCase):
             lines([b'one\ntwo\n'], keepends=True),
             ['one\n', 'two\n'],
         )
+
+    def test_keepends_preserves_split_crlf_and_final_fragment(self):
+        self.assertEqual(
+            lines([b'one\r', b'\n\nend\r'], keepends=True),
+            ['one\r\n', '\n', 'end\r'],
+        )

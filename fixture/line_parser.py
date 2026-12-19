@@ -1,7 +1,7 @@
 from codecs import getincrementaldecoder
 
 
-def lines(chunks):
+def lines(chunks, *, keepends=False):
     decoder = getincrementaldecoder('utf-8')(errors='strict')
     output = []
     carry = ''
@@ -9,7 +9,7 @@ def lines(chunks):
         carry += decoder.decode(chunk)
         while '\n' in carry:
             line, carry = carry.split('\n', 1)
-            output.append(line.removesuffix('\r'))
+            output.append(line + '\n' if keepends else line.removesuffix('\r'))
     carry += decoder.decode(b'', final=True)
     if carry:
         output.append(carry)
