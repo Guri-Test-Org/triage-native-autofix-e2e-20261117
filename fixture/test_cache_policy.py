@@ -43,3 +43,11 @@ class Contract(unittest.TestCase):
         seconds = remaining('max-age=100', 40.5)
         self.assertEqual(seconds, 59)
         self.assertIsInstance(seconds, int)
+
+    def test_tiny_positive_age_leaves_less_than_a_full_second(self):
+        self.assertEqual(remaining('max-age=1', 2**-54), 0)
+
+    def test_expired_age_returns_zero(self):
+        for age in (1, 1.5, float('inf')):
+            with self.subTest(age=age):
+                self.assertEqual(remaining('max-age=1', age), 0)

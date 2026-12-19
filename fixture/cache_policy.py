@@ -1,3 +1,6 @@
+from math import ceil
+
+
 def remaining(header, age):
     lifetimes = {}
     for item in header.split(','):
@@ -13,4 +16,8 @@ def remaining(header, age):
             except ValueError:
                 return 0
     ttl = lifetimes.get('s-maxage', lifetimes.get('max-age', 0))
-    return int(max(0, ttl - max(0, age)))
+    age = max(0, age)
+    if age >= ttl:
+        return 0
+    # For an integer ttl, floor(ttl - age) equals ttl - ceil(age).
+    return ttl - ceil(age)
