@@ -1,6 +1,6 @@
 """Accepted event formats for trace_rollup ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
