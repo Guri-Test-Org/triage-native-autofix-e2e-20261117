@@ -27,6 +27,16 @@ class Contract(unittest.TestCase):
             [(2, 'a', 'x'), (6, 'a', 'x')],
         )
 
+    def test_rejects_decrease_after_suppressed_row(self):
+        with self.assertRaises(ValueError):
+            deliver([(2, 'a', 'x'), (4, 'a', 'x'), (3, 'b', 'x')], 4)
+
+    def test_allows_equal_timestamps(self):
+        self.assertEqual(
+            deliver([(2, 'a', 'x'), (2, 'a', 'x'), (2, 'b', 'x'), (2, 'a', 'y')], 4),
+            [(2, 'a', 'x'), (2, 'b', 'x'), (2, 'a', 'y')],
+        )
+
     def test_event_formats(self):
         from delivery_dedupe_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
