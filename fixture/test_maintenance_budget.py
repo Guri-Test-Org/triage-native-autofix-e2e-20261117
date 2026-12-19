@@ -26,3 +26,10 @@ class Contract(unittest.TestCase):
             downtime(0,20,[(1,13)],[(2,6),(4,8)]),
             6,
         )
+
+    def test_concurrent_contract(self):
+        """Preserve existing behavior for downstream clients."""
+        self.assertEqual(
+            downtime(10,20,[(0,30)],[(12,15)]),
+            7,
+        )
