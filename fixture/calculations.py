@@ -34,3 +34,7 @@ def midpoint(left: float, right: float) -> float:
     if isinf(total):
         return left / 2 + right / 2
     return total / 2
+
+
+def is_successor(prior, incoming):
+    return prior + 1 == incoming
