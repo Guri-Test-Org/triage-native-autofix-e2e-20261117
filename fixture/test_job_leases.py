@@ -26,3 +26,10 @@ class Contract(unittest.TestCase):
             active([(1,'claim','x','a',3),(5,'renew','x','a',5)],6),
             {},
         )
+
+    def test_concurrent_contract(self):
+        """Support an optional max_ttl limiting the lifetime granted on each claim or renewal, default unlimited."""
+        self.assertEqual(
+            active([(0,'claim','k','q',10),(1,'renew','k','q',10)],2, max_ttl=3),
+            {'k': ('q', 4)},
+        )
