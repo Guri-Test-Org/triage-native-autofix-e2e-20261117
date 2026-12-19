@@ -1,7 +1,11 @@
 def waves(graph, targets):
     pending = set(targets)
-    for service in list(pending):
-        pending.update(graph[service])
+    to_visit = list(pending)
+    while to_visit:
+        service = to_visit.pop()
+        unseen = set(graph[service]) - pending
+        pending.update(unseen)
+        to_visit.extend(unseen)
 
     result = []
     done = set()
