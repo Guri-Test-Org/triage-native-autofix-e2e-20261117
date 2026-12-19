@@ -1,10 +1,27 @@
 def earliest(start, end, duration, capacity, units, bookings):
     candidates = {start}
-    candidates.update(stop for _, stop, _ in bookings if start <= stop < end)
+    changes = {}
+    for a, b, n in bookings:
+        if start <= b < end:
+            candidates.add(b)
+        if a < b:
+            changes[a] = changes.get(a, 0) + n
+            changes[b] = changes.get(b, 0) - n
+
+    occupied = 0
+    occupancy = {}
+    for time in sorted(changes.keys() | candidates):
+        occupied += changes.get(time, 0)
+        occupancy[time] = occupied
+
     for at in sorted(candidates):
-        if at + duration > end:
+        stop = at + duration
+        if stop > end:
             break
-        occupied = sum(n for a, b, n in bookings if a <= at < b)
-        if occupied + units <= capacity:
+        if occupancy[at] + units <= capacity and all(
+            occupied + units <= capacity
+            for time, occupied in occupancy.items()
+            if at < time < stop
+        ):
             return at
     return None
