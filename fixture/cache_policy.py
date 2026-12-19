@@ -1,12 +1,24 @@
+import math
+
+
 def remaining(header, age):
-    ttl = 0
+    lifetimes = {}
     for item in header.split(','):
         key, _, value = item.strip().partition('=')
+        key = key.lower()
         if key in ('private', 'no-store', 'no-cache'):
             return 0
         if key in ('max-age', 's-maxage'):
+            value = value.strip()
+            if not (value.isascii() and value.isdigit()):
+                return 0
             try:
-                ttl = int(value)
+                lifetimes[key] = int(value)
             except ValueError:
                 return 0
-    return max(0, ttl - age)
+    ttl = lifetimes.get('s-maxage', lifetimes.get('max-age', 0))
+    age = max(0, age)
+    if age >= ttl:
+        return 0
+    # With an integer TTL, this floors the remainder without float subtraction.
+    return ttl - math.ceil(age)
