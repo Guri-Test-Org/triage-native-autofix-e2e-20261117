@@ -13,6 +13,10 @@ class Contract(unittest.TestCase):
         with self.assertRaises(UnicodeDecodeError):
             lines([b'\xff'])
 
+    def test_incomplete_utf8_at_end(self):
+        with self.assertRaises(UnicodeDecodeError):
+            lines([b'first\n\xe2', b'\x82'])
+
     def test_regression(self):
         self.assertEqual(
             lines([b'\xe2',b'\x82\xac\n']),
@@ -24,3 +28,6 @@ class Contract(unittest.TestCase):
             lines([b'a\r\r\n']),
             ['a\r'],
         )
+
+    def test_preserves_cr_in_unterminated_fragment(self):
+        self.assertEqual(lines([b'end\r']), ['end\r'])
