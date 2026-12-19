@@ -3,8 +3,12 @@ def owner(shifts, hour, excluded):
     for name, start, end, priority in shifts:
         if name in excluded:
             continue
-        if start <= hour < end:
+        if start > end:
+            active = hour >= start or hour < end
+        else:
+            active = start <= hour < end
+        if active:
             eligible.append((priority, name))
     if not eligible:
         return None
-    return max(eligible)[1]
+    return min(eligible, key=lambda shift: (-shift[0], shift[1]))[1]
