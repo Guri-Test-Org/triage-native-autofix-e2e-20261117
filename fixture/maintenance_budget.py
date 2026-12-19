@@ -1,10 +1,23 @@
-def downtime(start, end, outages, maintenance):
-    result = 0
-    for a, b in outages:
-        left = max(a, start)
-        right = min(b, end)
+def _merged_intervals(start, end, intervals):
+    merged = []
+    for left, right in sorted((max(a, start), min(b, end)) for a, b in intervals):
         if left >= right:
             continue
+        if merged and left <= merged[-1][1]:
+            previous_left, previous_right = merged[-1]
+            merged[-1] = (previous_left, max(previous_right, right))
+        else:
+            merged.append((left, right))
+    return merged
+
+
+def downtime(start, end, outages, maintenance):
+    outages = _merged_intervals(start, end, outages)
+    if not outages:
+        return 0
+    maintenance = _merged_intervals(start, end, maintenance)
+    result = 0
+    for left, right in outages:
         lost = right - left
         for c, d in maintenance:
             lost -= max(0, min(d, right) - max(c, left))
