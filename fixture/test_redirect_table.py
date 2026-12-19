@@ -22,3 +22,9 @@ class Contract(unittest.TestCase):
     def test_interaction(self):
         with self.assertRaises(ValueError):
             resolve({'a':'b','b':'c','c':'b'},['a'])
+
+    def test_event_formats(self):
+        from redirect_table_formats import accepts
+        for fmt in ("json", "csv", " NDJSON "):
+            self.assertTrue(accepts(fmt))
+        self.assertFalse(accepts("js"))
