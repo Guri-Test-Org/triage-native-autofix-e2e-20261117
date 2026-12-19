@@ -4,17 +4,17 @@ from operator import itemgetter
 
 
 def alerts(rows, window, minimum, threshold):
-    """Evaluate alerts over (at - window, at] for rows ordered by timestamp."""
+    """Evaluate each timestamp in time-ordered rows over (at - window, at]."""
     history = deque()
     volume = errors = 0
     result = []
-    for at, group in groupby(rows, key=itemgetter(0)):
+    for at, bucket in groupby(rows, key=itemgetter(0)):
         count = failed = 0
-        for _, row_count, row_failed in group:
-            if row_count < 0 or row_failed < 0 or row_failed > row_count:
+        for _, requests, failures in bucket:
+            if not 0 <= failures <= requests:
                 raise ValueError("invalid bucket")
-            count += row_count
-            failed += row_failed
+            count += requests
+            failed += failures
         history.append((at, count, failed))
         volume += count
         errors += failed
