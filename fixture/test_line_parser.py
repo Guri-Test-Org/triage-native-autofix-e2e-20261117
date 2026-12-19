@@ -31,3 +31,10 @@ class Contract(unittest.TestCase):
 
     def test_preserves_cr_in_unterminated_fragment(self):
         self.assertEqual(lines([b'end\r']), ['end\r'])
+
+    def test_concurrent_contract(self):
+        """Add optional keepends=True to retain each original line terminator. Default stays False."""
+        self.assertEqual(
+            lines([b'one\ntwo\n'], keepends=True),
+            ['one\n', 'two\n'],
+        )
