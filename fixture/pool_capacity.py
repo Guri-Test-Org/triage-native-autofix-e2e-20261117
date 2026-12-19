@@ -1,4 +1,4 @@
-def earliest(start, end, duration, capacity, units, bookings):
+def earliest(start, end, duration, capacity, units, bookings, alignment=1):
     events = {start: 0, end: 0}
     for first, stop, booked_units in bookings:
         first, stop = max(first, start), min(stop, end)
@@ -7,16 +7,16 @@ def earliest(start, end, duration, capacity, units, bookings):
             events[stop] = events.get(stop, 0) - booked_units
 
     occupied = 0
-    available_since = None
+    candidate = None
     for at in sorted(events):
         # A reservation ending at this event excludes its occupancy change.
-        if available_since is not None and at - available_since >= duration:
-            return available_since
+        if candidate is not None and candidate < end and at - candidate >= duration:
+            return candidate
         if at >= end:
             break
         occupied += events[at]
         if occupied + units > capacity:
-            available_since = None
-        elif available_since is None:
-            available_since = at
+            candidate = None
+        elif candidate is None:
+            candidate = at + (-at % alignment)
     return None
