@@ -22,3 +22,10 @@ class Contract(unittest.TestCase):
     def test_interaction(self):
         with self.assertRaises(ValueError):
             balances({'a':10},[('a',1,4),('a',1,2)])
+
+    def test_concurrent_contract(self):
+        """Preserve existing behavior for downstream clients."""
+        self.assertEqual(
+            balances({'a':9,'b':1},[('a',7,3)]),
+            {'a': 6, 'b': 1},
+        )
