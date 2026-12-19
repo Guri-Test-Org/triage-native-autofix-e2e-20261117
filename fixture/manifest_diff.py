@@ -1,9 +1,12 @@
 from collections import defaultdict
 
 
-def delta(local, remote):
+def delta(local, remote, *, detect_moves=True):
     uploads = {p for p in local if local[p] != remote.get(p)}
     removed = set(remote) - set(local)
+    if not detect_moves:
+        return sorted(uploads), sorted(removed), []
+
     moves = []
     additions_by_metadata = defaultdict(list)
     removals_by_metadata = defaultdict(list)
