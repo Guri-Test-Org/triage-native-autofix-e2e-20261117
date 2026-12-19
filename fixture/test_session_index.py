@@ -24,3 +24,10 @@ class Contract(unittest.TestCase):
             sessions([('a',8),('a',8)],1),
             {'a': [(8, 8, 1)]},
         )
+
+    def test_concurrent_contract(self):
+        """Preserve existing behavior for downstream clients."""
+        self.assertEqual(
+            sessions([('a',1),('b',2),('a',3)],3),
+            {'a': [(1, 3, 2)], 'b': [(2, 2, 1)]},
+        )
