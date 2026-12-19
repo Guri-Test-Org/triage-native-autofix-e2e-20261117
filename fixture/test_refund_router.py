@@ -29,3 +29,7 @@ class Contract(unittest.TestCase):
             balances({'a':9,'b':1},[('a',7,3)]),
             {'a': 6, 'b': 1},
         )
+
+    def test_negative_refund(self):
+        with self.assertRaises(ValueError):
+            balances({'a': 10}, [('a', 1, -2)])
