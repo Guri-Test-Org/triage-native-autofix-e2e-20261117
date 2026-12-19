@@ -3,4 +3,4 @@ reviews:
   auto_review:
     enabled: true
     base_branches:
-      - "^codex/native-e2e-base$"
+      - "^codex/cr60-1219-2136-base-[0-9]+$"
