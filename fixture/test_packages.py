@@ -13,6 +13,6 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(packages_needed(2**60 + 1, 2), 2**59 + 1)
 
     def test_invalid_arguments(self):
-        for count, capacity in ((1, 0), (1, -1), (-1, 2)):
+        for count, capacity in ((1, 0), (1, -1), (-1, 2), (0.5, 1), (1, 0.5), (True, 1), (1, False)):
             with self.assertRaises(ValueError):
                 packages_needed(count, capacity)
