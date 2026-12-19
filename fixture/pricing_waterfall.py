@@ -16,6 +16,8 @@ def price(usage, tiers):
                 raise ValueError('unlimited tier must come last')
             widths.append((None, rate))
         else:
+            if upper < 0:
+                raise ValueError('negative tier bound')
             if index > 0 and upper <= previous:
                 raise ValueError('tier bounds must increase')
             widths.append((upper - previous, rate))
