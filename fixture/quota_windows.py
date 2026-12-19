@@ -6,12 +6,17 @@ def peak(reservations):
     for pool, start, end, units in reservations:
         if units < 0:
             raise ValueError("negative load")
+        if start > end:
+            raise ValueError("start must not exceed end")
+        if start == end:
+            continue
         events[pool].append((start, units))
         events[pool].append((end, -units))
     peaks = {}
     for pool, changes in events.items():
         current = high = 0
-        for _, delta in sorted(changes, key=lambda e: e[0]):
+        # At equal timestamps, negative deltas release quota before new starts.
+        for _, delta in sorted(changes):
             current += delta
             high = max(high, current)
         peaks[pool] = high
