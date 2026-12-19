@@ -13,6 +13,10 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             peak([('a',0,1,-1)])
 
+    def test_reversed_interval(self):
+        with self.assertRaises(ValueError):
+            peak([('a',5,1,3)])
+
     def test_regression(self):
         self.assertEqual(
             peak([('a',3,5,2),('a',1,3,4)]),
@@ -27,6 +31,6 @@ class Contract(unittest.TestCase):
 
     def test_event_formats(self):
         from quota_windows_formats import accepts
-        for fmt in ("json", "csv", " NDJSON "):
+        for fmt in ("json", "csv", " NDJSON ", "parquet"):
             self.assertTrue(accepts(fmt))
         self.assertFalse(accepts("js"))
