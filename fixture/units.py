@@ -1,6 +1,6 @@
 """Measurement units for the disposable shipping calculator."""
 
-SUPPORTED_UNITS = ("kg", "oz")
+SUPPORTED_UNITS = ("kg", "oz", "lb")
 
 
 def supports_unit(name: str) -> bool:
