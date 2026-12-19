@@ -9,7 +9,8 @@ def fares(rows, cap):
         if key in last_paid and minute - last_paid[key] < 60:
             continue
         daily_paid[key] = min(cap, daily_paid[key] + fare)
-        last_paid[key] = minute
+        if fare > 0:
+            last_paid[key] = minute
 
     totals = defaultdict(int)
     for (rider, _day), amount in daily_paid.items():
