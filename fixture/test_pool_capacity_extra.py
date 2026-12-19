@@ -32,3 +32,13 @@ class Contract(unittest.TestCase):
             earliest(0,10**9,10,5,2,[(9,10**8,4)]),
             100000000,
         )
+
+    def test_simultaneous_boundaries(self):
+        self.assertEqual(
+            earliest(0, 12, 3, 3, 2, [(0, 2, 2), (2, 4, 2), (4, 5, 1), (7, 9, 2)]),
+            4,
+        )
+
+    def test_many_interrupted_candidates(self):
+        bookings = [(2 * i + 1, 2 * i + 2, 1) for i in range(5000)]
+        self.assertEqual(earliest(0, 10002, 2, 1, 1, bookings), 10000)
