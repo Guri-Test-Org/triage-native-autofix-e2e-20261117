@@ -24,3 +24,10 @@ class Contract(unittest.TestCase):
             alerts([(1,10,6),(1,100,0)],3,10,1000),
             [],
         )
+
+    def test_concurrent_contract(self):
+        """Preserve existing behavior for downstream clients."""
+        self.assertEqual(
+            alerts([(0,5,1),(1,5,1)],5,10,2000),
+            [],
+        )
