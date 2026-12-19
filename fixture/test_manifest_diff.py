@@ -26,3 +26,10 @@ class Contract(unittest.TestCase):
             delta({'a':('h',2),'b':('h',2)}, {'c':('h',2)}),
             (['a', 'b'], ['c'], []),
         )
+
+    def test_concurrent_contract(self):
+        """Allow callers to disable move detection via detect_moves=False. Default stays enabled."""
+        self.assertEqual(
+            delta({'a':('h',2)}, {'b':('h',2)}, detect_moves=False),
+            (['a'], ['b'], []),
+        )
