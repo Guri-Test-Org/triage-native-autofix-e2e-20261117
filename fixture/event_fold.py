@@ -1,10 +1,13 @@
 def project(changes):
     cache = {}
+    history = {}
     for key, version, data in changes:
-        if key in cache and version < cache[key][0]:
+        event = (key, version)
+        if event in history:
+            if history[event] != data:
+                raise ValueError(f"Conflicting payload for {key!r} at version {version!r}")
             continue
-        if data is None:
-            cache.pop(key, None)
-        else:
+        history[event] = data
+        if key not in cache or version > cache[key][0]:
             cache[key] = (version, data)
-    return {k: v for k, (_, v) in cache.items()}
+    return {key: data for key, (_, data) in cache.items() if data is not None}
