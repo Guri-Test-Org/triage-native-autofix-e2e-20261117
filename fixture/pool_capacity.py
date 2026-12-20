@@ -2,6 +2,9 @@ from collections import defaultdict
 
 
 def earliest(start, end, duration, capacity, units, bookings):
+    if start >= end:
+        return None
+
     changes = defaultdict(int)
     occupied = 0
     for begin, stop, count in bookings:
