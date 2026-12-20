@@ -33,6 +33,12 @@ class Contract(unittest.TestCase):
             {'b': 10},
         )
 
+    def test_free_rides_do_not_open_transfer_windows(self):
+        self.assertEqual(
+            fares([('a', 0, 0), ('a', 1, 5), ('a', 61, 0), ('a', 62, 4), ('b', 0, 0)], 20),
+            {'a': 9, 'b': 0},
+        )
+
     def test_event_formats(self):
         from transit_fares_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
