@@ -1,4 +1,4 @@
-"""Worker retry policy tests."""
+"""Verify per-worker retry budgets independently of timeout changes."""
 import json
 import unittest
 from pathlib import Path
