@@ -1,10 +1,11 @@
 def transitions(events):
+    """Process events in input order, resetting streaks for gaps over five minutes."""
     active = set()
     streak = {}
     previous_minute = {}
     changes = []
     for name, minute, failing in events:
-        gap = minute - previous_minute.get(name, minute)
+        gap = abs(minute - previous_minute.get(name, minute))
         previous_minute[name] = minute
         if failing == (name in active):
             streak[name] = 0

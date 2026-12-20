@@ -33,6 +33,12 @@ class Contract(unittest.TestCase):
             [('a', 2, True), ('a', 12, False)],
         )
 
+    def test_decreasing_minutes_reset_only_beyond_five_minutes(self):
+        self.assertEqual(
+            transitions([('a', 20, True), ('a', 11, True), ('a', 6, True)]),
+            [('a', 6, True)],
+        )
+
     def test_event_formats(self):
         from alert_hysteresis_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
