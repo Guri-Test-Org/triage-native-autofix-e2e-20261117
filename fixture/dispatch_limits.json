@@ -1,27 +1,27 @@
 {
   "imports": {
     "client": "imports-v1",
-    "options": {"timeout_seconds": 17},
+    "options": {"timeout_seconds": 17, "max_attempts": 2},
     "pool": "imports-workers"
   },
   "webhooks": {
     "client": "webhooks-v1",
-    "options": {"timeout_seconds": 22},
+    "options": {"timeout_seconds": 22, "max_attempts": 3},
     "pool": "webhooks-workers"
   },
   "backups": {
     "client": "backups-v1",
-    "options": {"timeout_seconds": 27},
+    "options": {"timeout_seconds": 27, "max_attempts": 0},
     "pool": "backups-workers"
   },
   "reports": {
     "client": "reports-v1",
-    "options": {"timeout_seconds": 30},
+    "options": {"timeout_seconds": 30, "max_attempts": 5},
     "pool": "reports-workers"
   },
   "exports": {
     "client": "exports-v1",
-    "options": {"timeout_seconds": 37},
+    "options": {"timeout_seconds": 37, "max_attempts": 6},
     "pool": "exports-workers"
   }
 }
