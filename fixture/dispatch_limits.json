@@ -16,7 +16,7 @@
   },
   "reports": {
     "client": "reports-v1",
-    "options": {"timeout_seconds": 30},
+    "options": {"timeout_seconds": 33},
     "pool": "reports-workers"
   },
   "exports": {
