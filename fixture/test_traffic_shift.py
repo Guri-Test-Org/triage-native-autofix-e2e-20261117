@@ -18,3 +18,15 @@ class Contract(unittest.TestCase):
             alerts([(1,20,10),(6,10,0)],5,10,500),
             [1],
         )
+
+    def test_interaction(self):
+        self.assertEqual(
+            alerts([(1,10,6),(1,100,0)],3,10,1000),
+            [],
+        )
+
+    def test_event_formats(self):
+        from traffic_shift_formats import accepts
+        for fmt in ("json", "csv", " NDJSON "):
+            self.assertTrue(accepts(fmt))
+        self.assertFalse(accepts("js"))

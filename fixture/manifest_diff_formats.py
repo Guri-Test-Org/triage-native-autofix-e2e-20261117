@@ -1,6 +1,6 @@
 """Accepted event formats for manifest_diff ingestion."""
 
-SUPPORTED = ('json', 'csv', 'ndjson', 'parquet')
+SUPPORTED = ('json', 'csv', 'ndjson', 'parquet', 'avro')
 
 
 def accepts(fmt: str) -> bool:
