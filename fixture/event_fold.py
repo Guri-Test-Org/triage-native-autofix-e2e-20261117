@@ -1,10 +1,20 @@
 def project(changes):
-    cache = {}
+    latest_versions = {}
+    payloads = {}
+    projection = {}
     for key, version, data in changes:
-        if key in cache and version < cache[key][0]:
+        revision = (key, version)
+        if revision in payloads:
+            if payloads[revision] != data:
+                raise ValueError("Conflicting payloads for the same key and version")
             continue
+        payloads[revision] = data
+
+        if key in latest_versions and version < latest_versions[key]:
+            continue
+        latest_versions[key] = version
         if data is None:
-            cache.pop(key, None)
+            projection.pop(key, None)
         else:
-            cache[key] = (version, data)
-    return {k: v for k, (_, v) in cache.items()}
+            projection[key] = data
+    return projection
