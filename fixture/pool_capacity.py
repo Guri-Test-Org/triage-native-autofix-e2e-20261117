@@ -1,10 +1,31 @@
+from collections import defaultdict
+
+
 def earliest(start, end, duration, capacity, units, bookings):
-    candidates = {start}
-    candidates.update(stop for _, stop, _ in bookings if start <= stop < end)
-    for at in sorted(candidates):
-        if at + duration > end:
-            break
-        occupied = sum(n for a, b, n in bookings if a <= at < b)
-        if occupied + units <= capacity:
-            return at
+    changes = defaultdict(int)
+    occupied = 0
+    for begin, stop, count in bookings:
+        if begin >= stop:
+            continue
+        if begin <= start < stop:
+            occupied += count
+        if start < begin < end:
+            changes[begin] += count
+        if start < stop < end:
+            changes[stop] -= count
+
+    # At a boundary, check the interval that ends there before applying
+    # the net change for bookings starting or ending at that instant.
+    available_since = start if occupied + units <= capacity else None
+    for boundary in sorted(changes):
+        if available_since is not None and available_since + duration <= boundary:
+            return available_since
+        occupied += changes[boundary]
+        if occupied + units > capacity:
+            available_since = None
+        elif available_since is None:
+            available_since = boundary
+
+    if available_since is not None and available_since + duration <= end:
+        return available_since
     return None
