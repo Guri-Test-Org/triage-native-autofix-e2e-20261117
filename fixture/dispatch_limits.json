@@ -11,7 +11,7 @@
   },
   "backups": {
     "client": "backups-v1",
-    "options": {"timeout_seconds": 27},
+    "options": {"timeout_seconds": 30},
     "pool": "backups-workers"
   },
   "reports": {
