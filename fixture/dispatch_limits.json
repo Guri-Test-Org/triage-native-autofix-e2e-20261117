@@ -6,7 +6,7 @@
   },
   "webhooks": {
     "client": "webhooks-v1",
-    "options": {"timeout_seconds": 20, "max_attempts": 3},
+    "options": {"timeout_seconds": 22, "max_attempts": 3},
     "pool": "webhooks-workers"
   },
   "backups": {
