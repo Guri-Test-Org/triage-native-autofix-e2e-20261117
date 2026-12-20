@@ -2,10 +2,18 @@ from collections import defaultdict
 
 
 def fares(rows, cap):
-    paid = defaultdict(int)
-    latest = {}
+    daily_paid = defaultdict(int)
+    window_start = {}
     for rider, minute, fare in rows:
-        if rider not in latest or minute - latest[rider] >= 60:
-            paid[rider] = min(cap, paid[rider] + fare)
-        latest[rider] = minute
+        day = minute // 1440
+        start = window_start.get(rider)
+        if start is not None and start // 1440 == day and minute - start < 60:
+            continue
+        key = (rider, day)
+        daily_paid[key] = min(cap, daily_paid[key] + fare)
+        window_start[rider] = minute
+
+    paid = defaultdict(int)
+    for (rider, _day), amount in daily_paid.items():
+        paid[rider] += amount
     return dict(paid)
