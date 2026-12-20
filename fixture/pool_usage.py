@@ -11,6 +11,6 @@ def busy_seconds(jobs):
         if last_end is None or start >= last_end:
             seconds += end - start
         else:
-            seconds += end - last_end
-        last_end = end
+            seconds += max(0, end - last_end)
+        last_end = end if last_end is None else max(last_end, end)
     return seconds
