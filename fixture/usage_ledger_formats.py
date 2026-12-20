@@ -1,6 +1,6 @@
 """Accepted event formats for usage_ledger ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'parquet')
 
 
 def accepts(fmt: str) -> bool:
