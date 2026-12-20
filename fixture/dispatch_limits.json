@@ -1,0 +1,27 @@
+{
+  "imports": {
+    "client": "imports-v1",
+    "options": {"timeout_seconds": 15},
+    "pool": "imports-workers"
+  },
+  "webhooks": {
+    "client": "webhooks-v1",
+    "options": {"timeout_seconds": 20},
+    "pool": "webhooks-workers"
+  },
+  "backups": {
+    "client": "backups-v1",
+    "options": {"timeout_seconds": 25},
+    "pool": "backups-workers"
+  },
+  "reports": {
+    "client": "reports-v1",
+    "options": {"timeout_seconds": 30},
+    "pool": "reports-workers"
+  },
+  "exports": {
+    "client": "exports-v1",
+    "options": {"timeout_seconds": 35},
+    "pool": "exports-workers"
+  }
+}
