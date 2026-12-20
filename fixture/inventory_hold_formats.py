@@ -1,6 +1,6 @@
 """Accepted event formats for inventory_hold ingestion."""
 
-SUPPORTED = ('json', 'csv', 'parquet')
+SUPPORTED = ('json', 'csv', 'parquet', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
