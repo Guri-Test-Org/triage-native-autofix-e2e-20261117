@@ -1,6 +1,6 @@
 """Accepted event formats for job_leases ingestion."""
 
-SUPPORTED = ('json', 'csv')
+SUPPORTED = ('json', 'csv', 'parquet', 'ndjson')
 
 
 def accepts(fmt: str) -> bool:
