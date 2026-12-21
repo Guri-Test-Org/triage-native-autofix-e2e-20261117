@@ -3,6 +3,12 @@ from transit_fares import fares
 
 
 class Contract(unittest.TestCase):
+    def test_zero_fare_does_not_open_transfer_window(self):
+        self.assertEqual(
+            fares([('a', 0, 0), ('a', 30, 3)], 7),
+            {'a': 3},
+        )
+
     def test_standard(self):
         self.assertEqual(
             fares([('a',0,3),('a',20,2),('b',30,3)],7),
