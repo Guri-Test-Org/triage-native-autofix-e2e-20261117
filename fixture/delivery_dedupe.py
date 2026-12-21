@@ -1,8 +1,13 @@
 def deliver(rows, window):
     sent = []
     last = {}
+    previous = None
     for at, tenant, topic in rows:
-        if topic not in last or at - last[topic] >= window:
+        if previous is not None and at < previous:
+            raise ValueError("Event timestamps must be nondecreasing")
+        previous = at
+        key = (tenant, topic)
+        if key not in last or at - last[key] >= window:
             sent.append((at, tenant, topic))
-        last[topic] = at
+            last[key] = at
     return sent
