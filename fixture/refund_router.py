@@ -2,6 +2,12 @@ def balances(captured, refunds):
     available = captured.copy()
     applied = {}
     for payment, reference, amount in refunds:
+        try:
+            whole_cents = int(amount)
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError('refund amount must be whole cents') from None
+        if amount != whole_cents:
+            raise ValueError('refund amount must be whole cents')
         if amount < 0:
             raise ValueError('negative refund')
         key = (payment, reference)
