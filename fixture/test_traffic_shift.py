@@ -28,3 +28,13 @@ class Contract(unittest.TestCase):
     def test_unseen(self):
         with self.assertRaises(ValueError):
             alerts([(1,10,-2)],3,5,10)
+
+    def test_alerts_once_per_timestamp(self):
+        self.assertEqual(
+            alerts([(1, 10, 6), (2, 0, 0), (1, 10, 6)], 1, 10, 1000),
+            [1],
+        )
+
+    def test_rejects_invalid_row_before_aggregation(self):
+        with self.assertRaises(ValueError):
+            alerts([(1, -1, -2), (1, 20, 10)], 3, 10, 1000)
