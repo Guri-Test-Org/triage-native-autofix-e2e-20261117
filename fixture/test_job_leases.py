@@ -33,6 +33,23 @@ class Contract(unittest.TestCase):
             {},
         )
 
+    def test_live_owner_can_renew(self):
+        events = [(1, 'claim', 'x', 'a', 5), (3, 'renew', 'x', 'a', 5)]
+        self.assertEqual(active(events, 7), {'x': ('a', 8)})
+
+    def test_live_owner_can_release_at_now(self):
+        events = [(1, 'claim', 'x', 'a', 5), (2, 'release', 'x', 'a', 0)]
+        self.assertEqual(active(events, 2), {})
+
+    def test_future_claim_is_ignored(self):
+        self.assertEqual(active([(10, 'claim', 'x', 'a', 5)], 5), {})
+
+    def test_future_owner_actions_are_ignored(self):
+        for action, ttl in [('renew', 5), ('release', 0)]:
+            with self.subTest(action=action):
+                events = [(1, 'claim', 'x', 'a', 10), (10, action, 'x', 'a', ttl)]
+                self.assertEqual(active(events, 5), {'x': ('a', 11)})
+
     def test_event_formats(self):
         from job_leases_formats import accepts
         for fmt in ("json", "csv", " NDJSON "):
