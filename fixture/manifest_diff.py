@@ -1,11 +1,23 @@
+from collections import defaultdict
+
+
 def delta(local, remote):
-    uploads = {p for p in local if local[p] != remote.get(p)}
-    removed = set(remote) - set(local)
+    added = local.keys() - remote.keys()
+    removed = remote.keys() - local.keys()
+    uploads = added | {p for p in local.keys() & remote.keys() if local[p] != remote[p]}
     moves = []
-    by_hash = {remote[p][0]: p for p in sorted(removed)}
-    for path in sorted(uploads):
-        source = by_hash.pop(local[path][0], None)
-        if source:
+
+    added_by_metadata = defaultdict(list)
+    removed_by_metadata = defaultdict(list)
+    for path in added:
+        added_by_metadata[local[path]].append(path)
+    for path in removed:
+        removed_by_metadata[remote[path]].append(path)
+
+    for metadata, targets in added_by_metadata.items():
+        sources = removed_by_metadata.get(metadata, ())
+        if len(targets) == len(sources) == 1:
+            source, path = sources[0], targets[0]
             removed.remove(source)
             uploads.remove(path)
             moves.append((source, path))
