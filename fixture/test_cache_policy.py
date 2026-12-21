@@ -15,6 +15,12 @@ class Contract(unittest.TestCase):
             0,
         )
 
+    def test_lifetime_requires_ascii_decimal_digits(self):
+        for key in ('max-age', 's-maxage'):
+            for value in ('1_000', '+100', '\N{ARABIC-INDIC DIGIT ONE}'):
+                with self.subTest(key=key, value=value):
+                    self.assertEqual(remaining(f'{key}={value}', 0), 0)
+
     def test_regression(self):
         self.assertEqual(
             remaining('s-maxage=5, max-age=90', 4),
