@@ -1,0 +1,21 @@
+from collections import defaultdict
+
+
+def coalesce_exports(requests):
+    """Combine overlapping or adjacent half-open export windows per tenant."""
+    grouped = defaultdict(list)
+    for tenant, start, end in requests:
+        if start >= end:
+            raise ValueError("Export window must have positive duration")
+        grouped[tenant].append((start, end))
+
+    result = {}
+    for tenant, windows in grouped.items():
+        merged = []
+        for start, end in sorted(windows):
+            if merged and start <= merged[-1][1]:
+                merged[-1] = (merged[-1][0], end)
+            else:
+                merged.append((start, end))
+        result[tenant] = merged
+    return result
