@@ -9,6 +9,7 @@ def coalesce_exports(requests, *, merge_adjacent=True):
             raise ValueError("Export window must have positive duration")
         grouped[tenant].append((start, end))
 
+    # Preserve order of first tenant appearance for downstream export logs.
     result = {}
     for tenant, windows in grouped.items():
         merged = []
