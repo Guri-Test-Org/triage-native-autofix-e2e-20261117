@@ -2,6 +2,8 @@ def balances(captured, refunds):
     available = captured.copy()
     applied = {}
     for payment, reference, amount in refunds:
+        if not isinstance(amount, int) or isinstance(amount, bool):
+            raise ValueError('refund amount must be integer cents')
         if amount < 0:
             raise ValueError('negative refund')
         key = (payment, reference)
