@@ -1,8 +1,8 @@
 from collections import defaultdict
 
 
-def coalesce_exports(requests):
-    """Combine overlapping or adjacent half-open export windows per tenant."""
+def coalesce_exports(requests, *, merge_adjacent=True):
+    """Combine overlapping ranges per tenant, optionally preserving adjacent exports."""
     grouped = defaultdict(list)
     for tenant, start, end in requests:
         if start >= end:
@@ -13,7 +13,7 @@ def coalesce_exports(requests):
     for tenant, windows in grouped.items():
         merged = []
         for start, end in sorted(windows):
-            if merged and start <= merged[-1][1]:
+            if merged and (start < merged[-1][1] or (merge_adjacent and start == merged[-1][1])):
                 merged[-1] = (merged[-1][0], max(merged[-1][1], end))
             else:
                 merged.append((start, end))
