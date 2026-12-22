@@ -2,7 +2,10 @@ from collections import defaultdict
 
 
 def coalesce_exports(requests, *, merge_adjacent=True):
-    """Combine overlapping ranges per tenant, optionally preserving adjacent exports."""
+    """Coalesce per-tenant half-open ranges and reject nonpositive durations.
+
+    Set merge_adjacent=False to keep touching ranges separate.
+    """
     grouped = defaultdict(list)
     for tenant, start, end in requests:
         if start >= end:
