@@ -2,7 +2,7 @@ from collections import defaultdict
 
 
 def coalesce_exports(requests):
-    """Combine overlapping or adjacent half-open export windows per tenant."""
+    """Coalesce per-tenant half-open ranges and reject empty intervals."""
     grouped = defaultdict(list)
     for tenant, start, end in requests:
         if start >= end:
