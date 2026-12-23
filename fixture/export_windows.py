@@ -12,6 +12,7 @@ def coalesce_exports(requests, *, merge_adjacent=True):
     # Preserve order of first tenant appearance for downstream export logs.
     result = {}
     for tenant, windows in grouped.items():
+        # Merge each tenant independently, in chronological order.
         merged = []
         for start, end in sorted(windows):
             if merged and (start < merged[-1][1] or (merge_adjacent and start == merged[-1][1])):
